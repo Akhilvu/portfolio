@@ -219,7 +219,7 @@ h2,.hn{text-wrap:balance}
 
 @media(min-width:701px){
 .panel{padding:clamp(22px,3.2vw,72px)}
-#home{min-height:100svh;display:flex;flex-direction:column}
+#home{display:flex;flex-direction:column}
 #home .hero{flex:1}
 .hero{grid-template-columns:1.1fr 1fr;gap:clamp(30px,4vw,100px)}
 @media(max-width:900px){.hero{grid-template-columns:1fr}}
@@ -356,6 +356,10 @@ footer .fl{grid-column:1/-1;order:3;justify-self:center}
 footer .copy{order:4}
 }
 @media(max-width:700px){footer.panel{flex-direction:column;align-items:center;justify-content:center;text-align:center}footer .logo{align-self:center;justify-content:center;margin:0}footer .copy{padding-top:14px;border-top:1px solid rgba(124,92,255,.14)}footer .soc{justify-content:center}}
+
+/* full-screen hero only on landscape screens (avoids huge gaps on tall phones in "Desktop site" mode and portrait tablets) */
+@media(min-width:701px) and (orientation:landscape){#home{min-height:min(100svh,1300px)}}
+@media(min-width:701px) and (max-width:999px){.svc{grid-template-columns:repeat(2,1fr)}}
 </style>
 </head>
 <body>
