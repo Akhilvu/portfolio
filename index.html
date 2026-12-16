@@ -1160,8 +1160,10 @@ function render(){
  /* ---- scroll-linked: the page scroll position drives the stack while it is pinned ---- */
  var PER=320,stickyTop=84;
  function metrics(){PER=Math.max(240,innerHeight*.36);stickyTop=parseFloat(getComputedStyle(sticky).top)||84;
-  stack.style.height='';var others=sticky.offsetHeight-stack.offsetHeight,avail=innerHeight-stickyTop-16-others,cap=innerWidth<700?innerWidth*1.1:640;
+  stack.style.height='';var others=sticky.offsetHeight-stack.offsetHeight,avail=innerHeight-stickyTop-16-others,cap=innerWidth<700?innerWidth*1.1:Math.min(760,innerWidth*.72);
   var sh=Math.round(Math.max(250,Math.min(avail,cap)));stack.style.height=sh+'px';stack.style.setProperty('--sh',sh+'px');
+  /* very tall screens (e.g. a phone in desktop-site mode): centre the pinned block instead of leaving empty space under it */
+  sticky.style.top='';var base=parseFloat(getComputedStyle(sticky).top)||84,free=innerHeight-sticky.offsetHeight;stickyTop=free>base*2?Math.round(free/2):base;sticky.style.top=stickyTop+'px';
   track.style.height=(sticky.offsetHeight+(N-1)*PER)+'px'}
  function start(){return track.getBoundingClientRect().top+scrollY-stickyTop}
  function fromScroll(){return Math.max(0,Math.min(N-1,(scrollY-start())/PER))}
